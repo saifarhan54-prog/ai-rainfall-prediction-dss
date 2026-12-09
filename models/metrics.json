@@ -1,0 +1,27 @@
+{
+  "dataset_source": "Generated benchmark Indian state rainfall corpus (21,600 records)",
+  "full_corpus_benchmark_records": 204876,
+  "trained_records": 21600,
+  "features": [
+    "state_idx",
+    "month_sin",
+    "month_cos",
+    "day_sin",
+    "day_cos",
+    "is_monsoon",
+    "prev_day_rain_mm",
+    "rolling_3d_mean_mm",
+    "rolling_7d_mean_mm",
+    "annual_normal_mm"
+  ],
+  "classifier_metrics": {
+    "roc_auc": 0.848,
+    "recall": 0.708,
+    "pr_auc": 0.721
+  },
+  "regression_metrics": {
+    "mae_mm": 5.06,
+    "rmse_mm": 9.96,
+    "r2": 0.306
+  }
+}
