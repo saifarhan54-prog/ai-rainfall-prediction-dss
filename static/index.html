@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Rainfall Prediction & Decision Support System</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Rainfall outlook</h1>
+      <p class="subtitle">State-level estimates and local planning guidance</p>
+    </div>
+    <div class="header-actions">
+      <span id="api-status" class="badge badge-ok">API Online</span>
+      <a href="/docs" target="_blank" class="docs-btn">FastAPI Swagger /docs</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls-panel">
+      <h2>Forecast inputs</h2>
+      <form id="predict-form">
+        <label for="state-select">Indian State / Region</label>
+        <select id="state-select" name="state_name"></select>
+
+        <label for="date-input">Target Forecast Date</label>
+        <input type="date" id="date-input" name="target_date" value="2026-12-14" />
+
+        <label for="prev-rain">Yesterday's Rainfall (mm): <strong id="prev-rain-val">6.5</strong></label>
+        <input type="range" id="prev-rain" min="0" max="120" step="0.5" value="6.5" />
+
+        <label for="roll3-rain">3-Day Rolling Average (mm): <strong id="roll3-rain-val">8.2</strong></label>
+        <input type="range" id="roll3-rain" min="0" max="120" step="0.5" value="8.2" />
+
+        <label for="roll7-rain">7-Day Rolling Average (mm): <strong id="roll7-rain-val">5.4</strong></label>
+        <input type="range" id="roll7-rain" min="0" max="120" step="0.5" value="5.4" />
+
+        <button type="submit" class="primary-btn">Update outlook</button>
+      </form>
+
+      <div class="metrics-box">
+        <h3>About this estimate</h3>
+        <ul><li>Based on the selected date, region, and recent rainfall inputs.</li></ul>
+      </div>
+    </section>
+
+    <section class="panel map-panel">
+      <div class="panel-header">
+        <h2>Explore regions</h2>
+        <span id="selected-coords" class="muted">Assam (26.14° N, 91.74° E)</span>
+      </div>
+      <div id="map"></div>
+      <div id="map-status" class="muted" aria-live="polite">Map data © Esri and contributors</div>
+    </section>
+
+    <section class="panel results-panel">
+      <h2>Outlook &amp; guidance</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Rain Probability</span>
+          <span id="kpi-prob" class="kpi-value">--%</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Expected Rainfall</span>
+          <span id="kpi-mm" class="kpi-value">-- mm</span>
+        </div>
+      </div>
+
+      <div id="severity-banner" class="severity-banner">Loading forecast...</div>
+
+      <div class="advisory-list">
+        <div class="advisory-item">
+          <h4>Agriculture &amp; Irrigation</h4>
+          <p id="adv-agri">--</p>
+        </div>
+        <div class="advisory-item">
+          <h4>Urban Drainage &amp; Flood Watch</h4>
+          <p id="adv-drain">--</p>
+        </div>
+        <div class="advisory-item">
+          <h4>Commute &amp; Logistics</h4>
+          <p id="adv-commute">--</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
