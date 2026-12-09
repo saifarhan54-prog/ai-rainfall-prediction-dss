@@ -31,6 +31,7 @@ htmlcov/
 # Local datasets and generated sample data
 data/daily-rainfall-at-state-level.csv
 data/sample_state_rainfall.csv
+models/*.joblib
 
 # Logs
 *.log

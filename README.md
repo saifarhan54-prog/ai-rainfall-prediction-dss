@@ -40,7 +40,7 @@ python -m uvicorn app.main:app --reload
 
 Open the dashboard at <http://127.0.0.1:8000> or API documentation at <http://127.0.0.1:8000/docs>.
 
-Pre-trained model artifacts are included in `models/`. If either model file is missing, the application runs the training pipeline on startup, using the optional CSV if present or generated benchmark data otherwise. To train and replace the model artifacts manually:
+Model binaries are generated locally on first startup rather than stored in Git. If either model file is missing, the application runs the training pipeline, using the optional CSV if present or generated benchmark data otherwise. Generated model files are ignored by Git. To train and replace the model artifacts manually:
 
 ```bash
 python train_model.py
